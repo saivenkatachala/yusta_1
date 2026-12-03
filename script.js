@@ -3,7 +3,7 @@
   Add your WhatsApp number below in international format, digits only.
   Example India: 919876543210 (91 + 10-digit mobile number)
 */
-const BUSINESS_WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const BUSINESS_WHATSAPP_NUMBER = "919948345864";
 
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
