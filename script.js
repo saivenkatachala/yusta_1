@@ -47,6 +47,7 @@ document.getElementById("bookingForm").addEventListener("submit", event => {
   const data = new FormData(form);
   const services = data.getAll("services");
   const message = document.getElementById("formMessage");
+
   if (!services.length) {
     message.textContent = "Please select at least one service.";
     document.getElementById("serviceOptions").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -56,6 +57,7 @@ document.getElementById("bookingForm").addEventListener("submit", event => {
     message.textContent = "Please add the business WhatsApp number in script.js before accepting bookings.";
     return;
   }
+
   const details = [
     "✨ *New Appointment Request — Yusta Makeover*",
     "",
@@ -68,9 +70,16 @@ document.getElementById("bookingForm").addEventListener("submit", event => {
     "",
     "Please confirm availability and share the service prices and payment details."
   ].join("\n");
+
   const url = `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}?text=${encodeURIComponent(details)}`;
   window.open(url, "_blank", "noopener,noreferrer");
-  message.textContent = "Your WhatsApp message is ready. Tap Send in WhatsApp to submit your booking request.";
+
+  // Clear entered fields immediately and reload page right after opening WhatsApp
+  form.reset();
+  message.textContent = "Your WhatsApp message is ready. Refreshing page...";
+  setTimeout(() => {
+    window.location.reload();
+  }, 1500);
 });
 
 
